@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta Regresiva Escolar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1976D2;
+            color: white;
+        }
+        .countdown-box {
+            transition: all 0.3s ease;
+        }
+        .countdown-box:hover {
+            transform: scale(1.05);
+        }
+        .flip {
+            animation: flip 0.5s ease forwards;
+        }
+        @keyframes flip {
+            0% { transform: rotateX(0deg); }
+            50% { transform: rotateX(90deg); }
+            100% { transform: rotateX(0deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="text-center max-w-4xl w-full">
+        <h1 class="text-4xl md:text-5xl font-bold mb-8">¡El Tiempo Vuela! Faltan Solo...</h1>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
+                <div id="months" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
+                <div class="text-xl md:text-2xl">Meses</div>
+            </div>
+            <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
+                <div id="days" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
+                <div class="text-xl md:text-2xl">Días</div>
+            </div>
+            <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
+                <div id="hours" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
+                <div class="text-xl md:text-2xl">Horas</div>
+            </div>
+            <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
+                <div id="seconds" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
+                <div class="text-xl md:text-2xl">Segundos</div>
+            </div>
+        </div>
+
+        <div class="mb-16">
+            <h2 class="text-2xl md:text-3xl font-semibold mb-4">¡Ultimo día: <span class="text-yellow-400">5 de Diciembre</span>!</h2>
+            <div class="w-full bg-white bg-opacity-20 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-yellow-400 h-full" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="bg-white bg-opacity-10 rounded-xl p-6">
+            <h2 class="text-2xl md:text-3xl font-semibold mb-6">Feriados</h2>
+            <div class="grid gap-4 text-left">
+                <div class="flex items-center">
+                    <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">10 Oct</div>
+                    <div class="text-lg md:text-xl">Día del Respeto a la Diversidad Cultural</div>
+                </div>
+                <div class="flex items-center">
+                    <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">21 Nov</div>
+                    <div class="text-lg md:text-xl">Feriado No Laborable</div>
+                </div>
+                <div class="flex items-center">
+                    <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">24 Nov</div>
+                    <div class="text-lg md:text-xl">Día de la Soberanía Nacional</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+        
+        function updateCountdown() {
+            const now = new Date();
+            const targetDate = new Date(now.getFullYear(), 11, 5); // December 5 (month is 0-indexed)
+            
+            // If target date has passed this year, set for next year
+            if (now > targetDate) {
+                targetDate.setFullYear(targetDate.getFullYear() + 1);
+            }
+            
+            const diff = targetDate - now;
+            
+            const months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.44));
+            const days = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('months').textContent = String(months).padStart(2, '0');
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            
+            // Add flip animation to seconds
+            document.getElementById('seconds').classList.add('flip');
+            setTimeout(() => {
+                document.getElementById('seconds').classList.remove('flip');
+            }, 500);
+            
+            // Update progress bar
+            const totalDays = Math.floor((targetDate - new Date(now.getFullYear(), 0, 1)) / (1000 * 60 * 60 * 24));
+            const daysPassed = totalDays - Math.floor(diff / (1000 * 60 * 60 * 24));
+            const progress = (daysPassed / totalDays) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+        
+        // Initial call
+        updateCountdown();
+        
+        // Update every second
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
