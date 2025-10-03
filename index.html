@@ -34,7 +34,7 @@
     <div class="text-center max-w-4xl w-full">
         <h1 class="text-4xl md:text-5xl font-bold mb-8">¡El Tiempo Vuela! Faltan Solo...</h1>
         
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
             <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
                 <div id="months" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
                 <div class="text-xl md:text-2xl">Meses</div>
@@ -46,6 +46,10 @@
             <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
                 <div id="hours" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
                 <div class="text-xl md:text-2xl">Horas</div>
+            </div>
+            <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
+                <div id="minutes" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
+                <div class="text-xl md:text-2xl">Minutos</div>
             </div>
             <div class="countdown-box bg-white bg-opacity-10 rounded-xl p-6">
                 <div id="seconds" class="text-6xl md:text-8xl font-bold text-yellow-400 mb-2">00</div>
@@ -96,11 +100,13 @@
             const months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.44));
             const days = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((diff % (1000 * 60)) / 1000);
             
             document.getElementById('months').textContent = String(months).padStart(2, '0');
             document.getElementById('days').textContent = String(days).padStart(2, '0');
             document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
             
             // Add flip animation to seconds
