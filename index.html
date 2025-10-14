@@ -64,22 +64,100 @@
             </div>
         </div>
 
-        <div class="bg-white bg-opacity-10 rounded-xl p-6">
-            <h2 class="text-2xl md:text-3xl font-semibold mb-6">Feriados</h2>
-            <div class="grid gap-4 text-left">
-                <div class="flex items-center">
-                    <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">10 Oct</div>
-                    <div class="text-lg md:text-xl">Día del Respeto a la Diversidad Cultural</div>
-                </div>
-                <div class="flex items-center">
-                    <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">21 Nov</div>
-                    <div class="text-lg md:text-xl">Feriado No Laborable</div>
-                </div>
-                <div class="flex items-center">
-                    <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">24 Nov</div>
-                    <div class="text-lg md:text-xl">Día de la Soberanía Nacional</div>
-                </div>
+        <!-- Contadores pequeños: Días totales y Semanas -->
+        <div class="flex gap-4 justify-center mb-8">
+            <div class="bg-white bg-opacity-10 rounded-xl p-4 w-48 text-center">
+                <div class="text-xs uppercase tracking-wide mb-1">Hasta 5 Dic 2025</div>
+                <div id="days-total" class="text-4xl md:text-5xl font-bold text-yellow-400">00</div>
+                <div class="text-sm md:text-base font-semibold">Días restantes</div>
+                <div id="days-total-detail" class="text-xs md:text-sm mt-1 opacity-80">00h:00m:00s</div>
             </div>
+            <div class="bg-white bg-opacity-10 rounded-xl p-4 w-48 text-center">
+                <div class="text-xs uppercase tracking-wide mb-1">Hasta 5 Dic 2025</div>
+                <div id="weeks-total" class="text-4xl md:text-5xl font-bold text-yellow-400">00</div>
+                <div class="text-sm md:text-base font-semibold">Semanas</div>
+                <div id="weeks-total-detail" class="text-xs md:text-sm mt-1 opacity-80">+0 días · 00:00:00</div>
+            </div>
+        </div>
+
+        <div class="bg-white bg-opacity-10 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl md:text-3xl font-semibold">Feriados</h2>
+                    <button id="toggle-past" class="text-sm md:text-base bg-yellow-400 text-blue-900 font-semibold px-3 py-1 rounded hover:bg-yellow-300 transition">Ver más</button>
+                </div>
+                <div class="grid gap-4 text-left" id="upcoming-holidays">
+                    <div class="flex items-center">
+                        <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">21 Nov</div>
+                        <div class="text-lg md:text-xl">Puente turístico no laborable</div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-yellow-400 text-xl md:text-2xl font-bold mr-4">24 Nov</div>
+                        <div class="text-lg md:text-xl">Día de la Soberanía Nacional</div>
+                    </div>
+                <!-- Pasados desde marzo (hidden initially) -->
+                <div id="past-holidays" class="grid gap-3 text-left mt-6 hidden">
+                    <div class="text-sm uppercase tracking-wide opacity-70">Feriados pasados 2025</div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">3 Mar</div>
+                        <div class="text-lg md:text-xl">Carnaval</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">4 Mar</div>
+                        <div class="text-lg md:text-xl">Carnaval</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">24 Mar</div>
+                        <div class="text-lg md:text-xl">Día Nacional de la Memoria por la Verdad y la Justicia</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">2 Abr</div>
+                        <div class="text-lg md:text-xl">Día del Veterano y de los Caídos en la Guerra de Malvinas</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">18 Abr</div>
+                        <div class="text-lg md:text-xl">Viernes Santo</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">1 May</div>
+                        <div class="text-lg md:text-xl">Día del Trabajador</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">2 May</div>
+                        <div class="text-lg md:text-xl">Puente turístico no laborable</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">25 May</div>
+                        <div class="text-lg md:text-xl">Día de la Revolución de Mayo (fin de semana)</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">16 Jun</div>
+                        <div class="text-lg md:text-xl">Paso a la Inmortalidad Gral. Martín Güemes</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">20 Jun</div>
+                        <div class="text-lg md:text-xl">Paso a la Inmortalidad Gral. Manuel Belgrano</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">9 Jul</div>
+                        <div class="text-lg md:text-xl">Día de la Independencia</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">15 Ago</div>
+                        <div class="text-lg md:text-xl">Puente turístico no laborable</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">17 Ago</div>
+                        <div class="text-lg md:text-xl">Paso a la Inmortalidad Gral. José de San Martín (fin de semana)</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">10 Oct</div>
+                        <div class="text-lg md:text-xl">Puente turístico no laborable</div>
+                    </div>
+                    <div class="flex items-center opacity-60 line-through">
+                        <div class="text-yellow-300 text-xl md:text-2xl font-bold mr-4">12 Oct</div>
+                        <div class="text-lg md:text-xl">Día del Respeto a la Diversidad Cultural (fin de semana)</div>
+                    </div>
+                </div>
         </div>
     </div>
 
@@ -88,12 +166,8 @@
         
         function updateCountdown() {
             const now = new Date();
-            const targetDate = new Date(now.getFullYear(), 11, 5); // December 5 (month is 0-indexed)
-            
-            // If target date has passed this year, set for next year
-            if (now > targetDate) {
-                targetDate.setFullYear(targetDate.getFullYear() + 1);
-            }
+            // Fecha fija: 5 diciembre 2025 a las 00:00:00 (cambia a 23:59:59 si prefieres fin del día)
+            const targetDate = new Date(2025, 11, 5, 0, 0, 0);
             
             const diff = targetDate - now;
             
@@ -103,11 +177,40 @@
             const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((diff % (1000 * 60)) / 1000);
             
+            // Total days and weeks remaining (rounded down for weeks)
+            let totalDaysRemaining = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let totalWeeksRemaining = Math.floor(totalDaysRemaining / 7);
+            const dayMs = 1000 * 60 * 60 * 24;
+            const hourMs = 1000 * 60 * 60;
+            const minuteMs = 1000 * 60;
+
+            const hoursAfterDays = Math.floor((diff % dayMs) / hourMs);
+            const minutesAfterHours = Math.floor((diff % hourMs) / minuteMs);
+            const secondsAfterMinutes = Math.floor((diff % minuteMs) / 1000);
+
+            const remainingDaysInWeeks = totalDaysRemaining % 7;
+            const hoursAfterWeeks = hoursAfterDays;
+            const minutesAfterWeeks = minutesAfterHours;
+            const secondsAfterWeeks = secondsAfterMinutes;
+
+            if (diff <= 0) {
+                // Cuando pasa la fecha, todo a cero
+                totalDaysRemaining = 0;
+                totalWeeksRemaining = 0;
+            }
+            
             document.getElementById('months').textContent = String(months).padStart(2, '0');
             document.getElementById('days').textContent = String(days).padStart(2, '0');
             document.getElementById('hours').textContent = String(hours).padStart(2, '0');
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Update small counters
+            document.getElementById('days-total').textContent = String(totalDaysRemaining).padStart(2, '0');
+            document.getElementById('weeks-total').textContent = String(totalWeeksRemaining).padStart(2, '0');
+            // Detalles
+            document.getElementById('days-total-detail').textContent = `${String(hoursAfterDays).padStart(2,'0')}h:${String(minutesAfterHours).padStart(2,'0')}m:${String(secondsAfterMinutes).padStart(2,'0')}s`;
+            document.getElementById('weeks-total-detail').textContent = `+${remainingDaysInWeeks} días · ${String(hoursAfterWeeks).padStart(2,'0')}:${String(minutesAfterWeeks).padStart(2,'0')}:${String(secondsAfterWeeks).padStart(2,'0')}`;
             
             // Add flip animation to seconds
             document.getElementById('seconds').classList.add('flip');
@@ -127,6 +230,22 @@
         
         // Update every second
         setInterval(updateCountdown, 1000);
+
+        // Toggle feriados pasados
+        const toggleBtn = document.getElementById('toggle-past');
+        const pastHolidays = document.getElementById('past-holidays');
+        if (toggleBtn && pastHolidays) {
+            toggleBtn.addEventListener('click', () => {
+                const isHidden = pastHolidays.classList.contains('hidden');
+                if (isHidden) {
+                    pastHolidays.classList.remove('hidden');
+                    toggleBtn.textContent = 'Ver menos';
+                } else {
+                    pastHolidays.classList.add('hidden');
+                    toggleBtn.textContent = 'Ver más';
+                }
+            });
+        }
     </script>
 </body>
 </html>
